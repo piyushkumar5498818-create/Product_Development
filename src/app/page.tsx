@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Dropzone } from '@/components/Dropzone';
+import { TrendsView } from '@/components/TrendsView';
 import { VerificationView } from '@/components/VerificationView';
 import { getAllReports, saveManyReports, saveReport } from '@/lib/db';
 import { parseLabPdf } from '@/lib/pdf-parser';
@@ -87,6 +88,8 @@ export default function HomePage() {
             {statusMessage}
           </div>
         )}
+
+        <TrendsView reports={reports} />
       </div>
     </main>
   );
