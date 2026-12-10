@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Dropzone } from '@/components/Dropzone';
+import { OpdSummary } from '@/components/OpdSummary';
 import { TrendsView } from '@/components/TrendsView';
 import { VerificationView } from '@/components/VerificationView';
 import { getAllReports, saveManyReports, saveReport } from '@/lib/db';
@@ -90,6 +91,8 @@ export default function HomePage() {
         )}
 
         <TrendsView reports={reports} />
+
+        <OpdSummary reports={reports} />
       </div>
     </main>
   );
