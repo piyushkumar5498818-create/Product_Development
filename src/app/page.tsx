@@ -36,8 +36,9 @@ export default function HomePage() {
     try {
       const parsed = await parseLabPdf(file);
       setDraftReport(parsed);
-    } catch {
-      setStatusMessage(`Could not parse "${file.name}". Ensure it is a digital PDF (not a scanned image).`);
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : 'Unknown error';
+      setStatusMessage(`Could not parse "${file.name}": ${detail}`);
     } finally {
       setIsProcessing(false);
     }
