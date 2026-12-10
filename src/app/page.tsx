@@ -2,12 +2,16 @@
 
 import React, { useEffect, useState } from 'react';
 import { Dropzone } from '@/components/Dropzone';
-import { getAllReports, saveManyReports } from '@/lib/db';
+import { VerificationView } from '@/components/VerificationView';
+import { getAllReports, saveManyReports, saveReport } from '@/lib/db';
+import { parseLabPdf } from '@/lib/pdf-parser';
 import { SAMPLE_REPORTS } from '@/lib/sample-data';
 import type { LabReport } from '@/types/lab';
 
 export default function HomePage() {
   const [reports, setReports] = useState<LabReport[]>([]);
+  const [draftReport, setDraftReport] = useState<LabReport | null>(null);
+  const [isProcessing, setIsProcessing] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -24,7 +28,24 @@ export default function HomePage() {
   };
 
   const handleFileSelected = async (file: File) => {
-    setStatusMessage(`Selected "${file.name}" (${Math.round(file.size / 1024)} KB). Extraction view coming in Feature 2.`);
+    setIsProcessing(true);
+    setStatusMessage(null);
+    try {
+      const parsed = await parseLabPdf(file);
+      setDraftReport(parsed);
+    } catch {
+      setStatusMessage(`Could not parse "${file.name}". Ensure it is a digital PDF (not a scanned image).`);
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleConfirmDraft = async (confirmed: LabReport) => {
+    await saveReport(confirmed);
+    const updated = await getAllReports();
+    setReports(updated);
+    setDraftReport(null);
+    setStatusMessage(`Saved "${confirmed.fileName}" (${confirmed.labSource}) to local IndexedDB.`);
   };
 
   return (
@@ -49,8 +70,17 @@ export default function HomePage() {
         <Dropzone
           onFileSelected={handleFileSelected}
           onLoadSampleData={handleLoadSampleData}
+          isProcessing={isProcessing}
           reportCount={reports.length}
         />
+
+        {draftReport && (
+          <VerificationView
+            draft={draftReport}
+            onConfirm={handleConfirmDraft}
+            onCancel={() => setDraftReport(null)}
+          />
+        )}
 
         {statusMessage && (
           <div className="border border-[var(--border-primary)] bg-[var(--bg-surface)] px-4 py-3 font-mono text-xs">
