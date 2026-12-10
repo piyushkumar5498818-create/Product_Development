@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VitalsLens — Local-First CKD Lab Vault
 
-## Getting Started
+> **Current Stage:** **Assignment 4 (Build the MVP)** — All 5 Must-Have features built, verified (`npm run build`), and deployed to Vercel ([https://vitalslens.vercel.app](https://vitalslens.vercel.app)). Ready for mobile hallway testing & 2-minute demo recording.
 
-First, run the development server:
+## One-Line MVP Scope
+VitalsLens lets a CKD patient or family caregiver upload scattered digital lab PDFs (Lal PathLabs, AIIMS Lab, SRL, Hospital Labs), verify auto-extracted biomarker values (`Creatinine`, `Urea`, `Potassium (K+)`, `Hemoglobin`, `eGFR`), view lab-normalized multi-month trends, and export a 1-page printable OPD summary—stored **100% locally on-device (`IndexedDB`)** with **0 Bytes Cloud**.
 
+## Must-Have Features (Assignment 4 — Complete)
+1. **Local-First PDF Dropzone & Zero-Cloud Storage** (`src/components/Dropzone.tsx`, `src/lib/db.ts`, `src/lib/sample-data.ts`)
+2. **Client-Side PDF Extraction & Verification View** (`src/lib/pdf-parser.ts`, `src/components/VerificationView.tsx`)
+3. **Lab-Normalized Multi-Month Trends** (`src/components/TrendsView.tsx`)
+4. **1-Page Printable OPD Summary (`@media print`)** (`src/components/OpdSummary.tsx`)
+5. **Fast Report Vault (`<5s` Search & Filter)** (`src/components/ReportVault.tsx`)
+
+## Design System
+Strictly follows [`design/DESIGN.md`](design/DESIGN.md) (**Neo-Brutalist / Technical Mono**).
+
+## Run Locally
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Parked for Assignment 5 (v2 Backlog)
+- Additional CKD/Nephrology biomarkers observed in real patient reports: **Bicarbonate (ECO2)**, **PTH (Intact)**, **Vitamin B12**, plus `Venkateshwar Hospital` lab detection.

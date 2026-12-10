@@ -25,6 +25,13 @@
 - **What worked:** Created `src/components/ReportVault.tsx` with instant client-side search, filter chips (`All`, `KFT`, `CBC`, `AIIMS Lab`, `Lal PathLabs`), and local delete.
 - **Commit:** `c34e90f`
 
+## Session 7: Local PDF Worker Fix, Vercel Deploy & v2 Backlog
+- **What broke:** Browser PDF upload could fail if `unpkg.com` was blocked/slow for `pdf.worker.min.mjs`.
+- **How it was fixed:** Copied `pdf.worker.min.mjs` into `public/` and pointed `pdf-parser.ts` to `/pdf.worker.min.mjs`; surfaced exact parse errors in `page.tsx`. (`c0a7d01`)
+- **Deployment:** Deployed to Vercel production at `https://vitalslens.vercel.app`.
+- **Current Stage:** **Assignment 4** complete (build + deploy done; pending hallway test & 2-min demo video).
+- **Parked for Assignment 5 (v2 Backlog):** `Bicarbonate (ECO2)`, `PTH (Intact)`, `Vitamin B12`, and `Venkateshwar Hospital` lab detection (from real patient reports).
+
 ---
 
 ## Plain-Language File Guide (For Review)
