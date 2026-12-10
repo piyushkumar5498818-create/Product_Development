@@ -3,9 +3,10 @@
 import React, { useEffect, useState } from 'react';
 import { Dropzone } from '@/components/Dropzone';
 import { OpdSummary } from '@/components/OpdSummary';
+import { ReportVault } from '@/components/ReportVault';
 import { TrendsView } from '@/components/TrendsView';
 import { VerificationView } from '@/components/VerificationView';
-import { getAllReports, saveManyReports, saveReport } from '@/lib/db';
+import { deleteReport, getAllReports, saveManyReports, saveReport } from '@/lib/db';
 import { parseLabPdf } from '@/lib/pdf-parser';
 import { SAMPLE_REPORTS } from '@/lib/sample-data';
 import type { LabReport } from '@/types/lab';
@@ -48,6 +49,13 @@ export default function HomePage() {
     setReports(updated);
     setDraftReport(null);
     setStatusMessage(`Saved "${confirmed.fileName}" (${confirmed.labSource}) to local IndexedDB.`);
+  };
+
+  const handleDeleteReport = async (id: string) => {
+    await deleteReport(id);
+    const updated = await getAllReports();
+    setReports(updated);
+    setStatusMessage('Removed report from local IndexedDB.');
   };
 
   return (
@@ -93,6 +101,8 @@ export default function HomePage() {
         <TrendsView reports={reports} />
 
         <OpdSummary reports={reports} />
+
+        <ReportVault reports={reports} onDeleteReport={handleDeleteReport} />
       </div>
     </main>
   );
